@@ -1,0 +1,39 @@
+// 1. هذا هو الجزء المفقود (Generator & Datasource)
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+// 2. تعريف جدول المستخدمين (Users)
+model User {
+  id        Int      @id @default(autoincrement())
+    email                 String   @unique
+  name                  String
+  password              String
+  role                  Role     @default(USER)
+  status                String   @default("pending")
+  emailVerified         Boolean  @default(false)
+  emailVerifyToken      String?
+  resetPasswordToken    String?
+  resetPasswordExpires  DateTime?
+  isDemo                Boolean  @default(false)
+  createdAt             DateTime @default(now())
+}
+
+// 3. تعريف جدول المعاملات (Transactions)
+model Transaction {
+  id           Int      @id @default(autoincrement())
+  customerName String
+  amount       Float
+  status       String   // e.g., "Completed", "Pending"
+  date         DateTime @default(now())
+}
